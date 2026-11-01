@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Contacta a Piel Serena para consultar y agendar una hora.">
+    <title>Contacto | Piel Serena</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <header>
+        <a class="marca" href="inicio.html">
+            <img class="logo" src="imagenes/logo.jpg" alt="Logo de Piel Serena">
+            <h1>Piel Serena</h1>
+        </a>
+        <nav aria-label="Navegación principal">
+            <ul>
+                <li><a href="inicio.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section class="encabezado-pagina">
+            <p class="sobrelinea">Estamos para ayudarte</p>
+            <h2>Hablemos de tu próximo momento de bienestar</h2>
+            <p>Escríbenos para consultar sobre nuestros servicios y coordinar una hora.</p>
+        </section>
+        <section class="contacto-contenido">
+            <div>
+                <h2>Agenda tu hora</h2>
+                <p>Cuéntanos qué servicio te interesa y qué horario te acomoda. Te responderemos para coordinar tu visita.</p>
+                <p>Para completar el contacto, agrega aquí el correo, teléfono o enlace de reservas de Piel Serena.</p>
+            </div>
+            <form class="formulario-contacto">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input id="correo" name="correo" type="email" autocomplete="email" required>
+
+                <label for="servicio">Servicio de interés</label>
+                <select id="servicio" name="servicio" required>
+                    <option value="">Selecciona un servicio</option>
+                    <option>Tratamientos faciales</option>
+                    <option>Masajes relajantes</option>
+                    <option>Asesoramiento dermatológico</option>
+                    <option>Otro / Tengo una consulta</option>
+                </select>
+
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                <p class="nota-formulario">Este formulario es una maqueta y todavía no envía mensajes. Debe conectarse a un servicio de envío antes de publicarlo.</p>
+                <button class="boton-servicio boton-agendar" type="button" disabled>Envío no configurado</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Piel Serena. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
