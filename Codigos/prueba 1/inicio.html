@@ -10,46 +10,74 @@
     <link rel='stylesheet' href='css/main.css'>
 </head>
 <body>
-    <header>
+<header>
+    <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+
         <a class="marca" href="inicio.html">
-            <img class="logo" src="imagenes/logo.jpg" alt="Logo de Piel Serena">
+            <img class="logo"
+                 src="imagenes/logo.jpg"
+                 alt="Logo de Piel Serena">
             <h1>Piel Serena</h1>
         </a>
-        <nav>
-            <ul>
-                <li><a href='inicio.html' class="activo" aria-current="page">Inicio</a></li>
-                <li><a href='galeria.html'>Galería</a></li>
-                <li><a href='servicios.html'>Servicios</a></li>
-                <li><a href='contacto.html'>Contacto</a></li>
+
+        <nav aria-label="Menú principal">
+            <ul class="nav menu-personalizado">
+                <li class="nav-item">
+                    <a class="nav-link activo" href="inicio.html" aria-current="page">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="galeria.html">Galería</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="servicios.html">Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="contacto.html">Contacto</a>
+                </li>
             </ul>
         </nav>
-    </header>
-    <main>
+
+    </div>
+</header>
+
+    <main class="container py-4">
         <section>
             <h2>Bienvenido a Piel Serena</h2>
             <p>En Piel Serena, nos dedicamos a cuidar y mejorar la salud de tu piel. Ofrecemos una variedad de servicios diseñados para satisfacer tus necesidades específicas.</p>
         </section>
         <section>
             <h2>Nuestros Servicios</h2>
-            <div class="servicios-grid">
-                <article class="tarjeta-servicio">
-                    <img src="imagenes/imagen_1.jpg" alt="Ambiente de cuidado y bienestar">
+            <div class="row g-4">
+                <article class="tarjeta-servicio h-100 col-12 col-md-6 col-lg-4">
+                    <img src="imagenes/imagen_1.jpg"
+                        alt="Tratamiento facial">
                     <h3>Tratamientos faciales</h3>
                     <p>Dedica un momento al cuidado y bienestar de tu piel.</p>
-                    <a class="boton-servicio" href="servicios.html">Ver servicio</a>
+                    <a class="boton-servicio"
+                    href="servicios.html">
+                    Ver servicio</a>
                 </article>
-                <article class="tarjeta-servicio">
-                    <img src="imagenes/imagen_3.jpg" alt="Ambiente de cuidado y bienestar">
+
+                <article class="tarjeta-servicio h-100 col-12 col-md-6 col-lg-4">
+                    <img src="imagenes/imagen_3.jpg"
+                        alt="Ambiente de cuidado y bienestar">
                     <h3>Masajes relajantes</h3>
                     <p>Disfruta de un espacio tranquilo para relajarte.</p>
-                    <a class="boton-servicio" href="servicios.html">Ver servicio</a>
+                    <a class="boton-servicio"
+                    href="servicios.html">
+                    Ver servicio</a>
                 </article>
-                <article class="tarjeta-servicio">
-                    <img src="imagenes/imagen_2.jpg" alt="Ambiente de cuidado y bienestar">
+
+                <article class="tarjeta-servicio h-100 col-12 col-md-6 col-lg-4">
+                    <img src="imagenes/imagen_2.jpg"
+                        alt="Ambiente de cuidado y bienestar">
                     <h3>Asesoramiento dermatológico</h3>
                     <p>Recibe orientación para conocer mejor las necesidades de tu piel.</p>
-                    <a class="boton-servicio" href="servicios.html">Ver servicio</a>
+                    <a class="boton-servicio"
+                    href="servicios.html">
+                    Ver servicio</a>
                 </article>
+
             </div>
         </section>
         <section>

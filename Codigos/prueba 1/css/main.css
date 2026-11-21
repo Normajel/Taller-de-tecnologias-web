@@ -112,10 +112,11 @@ nav a:hover {
     color: var(--color-primario-oscuro);
 }
 
-/* PÁGINA ACTIVA */
 nav a.activo {
-    background-color: var(--color-primario-oscuro);
+    background-color: #874d65;
     color: white;
+    border-radius: 8px;
+    padding: 10px 20px;
     font-weight: bold;
 }
 
@@ -281,66 +282,546 @@ footer p {
 }
 
 /* GALERÍA DE IMÁGENES */
-.galeria-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 0;
+
+/* =================================
+   PERSONALIZACIÓN PIEL SERENA
+   ================================= */
+
+/* 1. CABECERA */
+.cabecera-personalizada {
+    background-color: #ffffff;
+    padding: 18px 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
 }
 
-/* FOTOGRAFÍAS */
-main .galeria-grid img {
+/* 2. NOMBRE DE LA MARCA */
+.nombre-marca {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #3c594d;
+}
+
+/* 3. MENÚ */
+.menu-personalizado {
+    gap: 8px;
+}
+
+.menu-personalizado .nav-link {
+    color: #303633;
+    font-weight: 600;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu-personalizado .nav-link:hover {
+    background-color: #e8d8c8;
+    color: #3c594d;
+}
+
+/* 4. ENLACE ACTIVO */
+.menu-personalizado .nav-link.activo {
+    background-color: #3c594d;
+    color: white;
+}
+
+/* 5. SECCIÓN GALERÍA */
+.galeria-seccion {
+    padding: 20px 0 60px;
+}
+
+/* 6. TÍTULO GALERÍA */
+.titulo-galeria {
+    font-family: Georgia, serif;
+    color: #3c594d;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+/* 7. DESCRIPCIÓN GALERÍA */
+.descripcion-galeria {
+    color: #66736b;
+    font-size: 17px;
+}
+
+/* 8. GRILLA DE GALERÍA */
+.galeria-bootstrap {
+    align-items: stretch;
+}
+
+/* 9. TARJETAS DE GALERÍA */
+.tarjeta-galeria {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+    transition: transform 0.3s;
+}
+
+.tarjeta-galeria:hover {
+    transform: translateY(-6px);
+}
+
+/* 10. IMÁGENES DE GALERÍA */
+main .galeria-bootstrap .galeria-foto {
+    width: 100%;
+    max-width: none;
+    height: 230px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+/* 11. SECCIÓN CONTACTO */
+.contacto-seccion {
+    padding: 20px 0 60px;
+}
+
+/* 12. TÍTULO CONTACTO */
+.titulo-contacto {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #3c594d;
+    margin: 15px 0;
+}
+
+/* 13. DESCRIPCIÓN CONTACTO */
+.descripcion-contacto {
+    font-size: 17px;
+    color: #66736b;
+}
+
+/* 14. TARJETA INFORMACIÓN */
+.tarjeta-informacion {
+    background-color: #e8d8c8;
+    border: none;
+    border-radius: 15px;
+}
+
+/* 15. TARJETA FORMULARIO */
+.tarjeta-formulario {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+/* 16. FORMULARIO */
+.formulario-piel {
+    width: 100%;
+}
+
+/* 17. ETIQUETAS */
+.etiqueta-campo {
+    font-weight: 600;
+    color: #3c594d;
+}
+
+/* 18. CAMPOS DE TEXTO */
+.campo-personalizado {
+    padding: 12px;
+    border: 1px solid #c9d0ca;
+    border-radius: 8px;
+}
+
+/* 19. SELECTOR DE SERVICIOS */
+.selector-personalizado {
+    padding: 12px;
+    border-color: #c9d0ca;
+    border-radius: 8px;
+}
+
+/* 20. MENSAJE */
+.mensaje-personalizado {
+    padding: 12px;
+    border-color: #c9d0ca;
+    border-radius: 8px;
+}
+
+/* 21. EFECTO EN CAMPOS */
+.formulario-piel .form-control:focus,
+.formulario-piel .form-select:focus {
+    border-color: #537365;
+    box-shadow: 0 0 0 3px rgba(83,115,101,0.15);
+}
+
+/* 22. BOTÓN */
+.boton-contacto {
+    background-color: #537365;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+.boton-contacto:hover {
+    background-color: #3c594d;
+    color: white;
+}
+
+/* 23. NOTA */
+.nota-contacto {
+    font-size: 13px;
+    color: #66736b;
+    text-align: center;
+}
+
+/* 24. PIE DE PÁGINA */
+.pie-personalizado {
+    background-color: #edf0eb;
+    color: #66736b;
+}
+
+/* ADAPTACIÓN DE TÍTULOS */
+@media (max-width: 576px) {
+    .titulo-galeria,
+    .titulo-contacto {
+        font-size: 30px;
+    }
+}
+@media (max-width: 576px) {
+    .descripcion-galeria,
+    .descripcion-contacto {
+        font-size: 15px;
+    }
+}
+
+
+/* ==========================================
+   PIEL SERENA - INICIO CON BOOTSTRAP
+   ========================================== */
+
+/* ENCABEZADO */
+header {
+    background-color: #ffffff;
+    padding: 18px 20px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* LOGO Y NOMBRE */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #3c594d;
+}
+
+.marca h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #3c594d;
+}
+
+.logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* MENÚ PRINCIPAL */
+.menu-personalizado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-personalizado .nav-link {
+    display: inline-block;
+    padding: 10px 18px;
+    color: #303633;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* EFECTO HOVER */
+.menu-personalizado .nav-link:hover {
+    background-color: #e8d8c8;
+    color: #3c594d;
+}
+
+/* ENLACE ACTIVO */
+.menu-personalizado .nav-link.activo {
+    background-color: #3c594d;
+    color: white;
+}
+
+/* TÍTULOS */
+main h2 {
+    font-family: Georgia, serif;
+    color: #3c594d;
+    font-size: clamp(26px, 3vw, 38px);
+    margin-bottom: 20px;
+}
+
+/* TEXTO DE BIENVENIDA */
+main > section:first-child {
+    text-align: center;
+    padding: 35px 20px;
+    background-color: #edf0eb;
+    border-radius: 15px;
+}
+
+main > section:first-child p {
+    max-width: 800px;
+    margin: 0 auto;
+    color: #66736b;
+    font-size: 17px;
+}
+
+/* TARJETAS DE SERVICIOS */
+.tarjeta-servicio {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    padding: 22px;
+    background-color: white;
+    border: 1px solid #eee8df;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 9px 24px rgba(0,0,0,0.12);
+}
+
+/* IMÁGENES DE SERVICIOS */
+main .tarjeta-servicio img {
+    width: 100%;
+    max-width: none;
+    height: 210px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+/* NOMBRE DEL SERVICIO */
+.tarjeta-servicio h3 {
+    font-size: 21px;
+    color: #3c594d;
+    margin-bottom: 12px;
+}
+
+/* DESCRIPCIÓN DEL SERVICIO */
+.tarjeta-servicio p {
+    color: #66736b;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+/* BOTÓN VER SERVICIO */
+.boton-servicio {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 11px 22px;
+    background-color: #537365;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.boton-servicio:hover {
+    background-color: #3c594d;
+    color: white;
+}
+
+/* IMAGEN DEL BANNER */
+main img.imagen-banner {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    margin: 0 auto 25px;
+    border-radius: 15px;
+}
+
+/* SECCIÓN AGENDAR */
+.cta-inicio {
+    text-align: center;
+    background-color: #e8d8c8;
+    padding: 45px 25px;
+    border-radius: 15px;
+}
+
+.cta-inicio h2 {
+    color: #3c594d;
+}
+
+.cta-inicio p {
+    max-width: 650px;
+    margin: 0 auto 25px;
+}
+
+/* BOTÓN AGENDAR */
+.boton-agendar {
+    background-color: #3c594d;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #edf0eb;
+    color: #66736b;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE: TABLETS */
+@media (max-width: 768px) {
+    .marca h1 {
+        font-size: 22px;
+    }
+
+    .menu-personalizado {
+        justify-content: center;
+    }
+
+    .tarjeta-servicio {
+        padding: 18px;
+    }
+}
+
+/* RESPONSIVE: CELULARES */
+@media (max-width: 480px) {
+    header > .container {
+        flex-direction: column;
+        align-items: center !important;
+    }
+
+    .menu-personalizado {
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .menu-personalizado .nav-link {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    main > section:first-child {
+        padding: 25px 15px;
+    }
+
+    .cta-inicio {
+        padding: 30px 18px;
+    }
+}
+
+
+/* =====================================
+   PÁGINA SERVICIOS - PIEL SERENA
+   ===================================== */
+
+/* PRESENTACIÓN */
+.encabezado-pagina {
+    max-width: 750px;
+    margin: 30px auto 45px;
+    text-align: center;
+}
+
+.encabezado-pagina h2 {
+    font-family: Georgia, serif;
+    color: #3c594d;
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.encabezado-pagina p {
+    color: #66736b;
+}
+
+/* ETIQUETA SUPERIOR */
+.sobrelinea {
+    color: #537365;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* TARJETAS */
+.tarjeta-servicio {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #eee8df;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    transition: transform 0.3s;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-6px);
+}
+
+/* IMÁGENES */
+main .tarjeta-servicio .imagen-servicio {
     display: block;
     width: 100%;
     max-width: none;
-    height: 240px;
+    height: 210px;
     aspect-ratio: auto;
     object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    border-radius: 10px;
+    margin-bottom: 20px;
 }
 
-.galeria-grid img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+/* TÍTULO */
+.tarjeta-servicio h3 {
+    font-family: Georgia, serif;
+    color: #3c594d;
+    font-size: 22px;
+    margin-bottom: 12px;
 }
 
-@media (max-width: 760px) {
-    header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    nav ul {
-        gap: 1rem;
-    }
-
-    .servicios-grid,
-    .contacto-contenido {
-        grid-template-columns: 1fr;
-    }
-
-    main > section {
-        margin: 2.5rem 0;
-    }
+/* DESCRIPCIÓN */
+.tarjeta-servicio p {
+    color: #66736b;
+    font-size: 15px;
+    margin-bottom: 20px;
 }
 
-/* TABLETS */
-@media (max-width: 768px) {
-    .galeria-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* BOTONES */
+.tarjeta-servicio .boton-servicio {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 11px 18px;
+    background-color: #537365;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
 }
 
-/* CELULARES */
-@media (max-width: 480px) {
-    .galeria-grid {
-        grid-template-columns: 1fr;
+.tarjeta-servicio .boton-servicio:hover {
+    background-color: #3c594d;
+    color: white;
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 576px) {
+    .encabezado-pagina h2 {
+        font-size: 30px;
+    }
+
+    .tarjeta-servicio {
+        padding: 18px;
     }
 }

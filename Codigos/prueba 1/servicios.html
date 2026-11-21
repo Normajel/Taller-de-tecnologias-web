@@ -1,7 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Conoce los servicios de cuidado y bienestar de Piel Serena.">
     <title>Servicios | Piel Serena</title>
@@ -9,52 +10,137 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
 </head>
+
 <body>
+    <!-- ENCABEZADO -->
     <header>
-        <a class="marca" href="inicio.html">
-            <img class="logo" src="imagenes/logo.jpg" alt="Logo de Piel Serena">
-            <h1>Piel Serena</h1>
-        </a>
-        <nav aria-label="Navegación principal">
-            <ul>
-                <li><a href="inicio.html">Inicio</a></li>
-                <li><a href="galeria.html">Galería</a></li>
-                <li><a href="servicios.html" class="activo" aria-current="page">Servicios</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-            </ul>
-        </nav>
+        <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a class="marca" href="inicio.html">
+                <img class="logo"
+                     src="imagenes/logo.jpg"
+                     alt="Logo de Piel Serena">
+                <h1>Piel Serena</h1>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <ul class="nav menu-personalizado">
+                    <li class="nav-item">
+                        <a class="nav-link" href="inicio.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeria.html">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link activo"
+                           href="servicios.html"
+                           aria-current="page">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <section class="encabezado-pagina">
-            <p class="sobrelinea">Cuidado pensado para ti</p>
+
+    <main class="container py-5">
+
+        <!-- PRESENTACIÓN -->
+        <section class="encabezado-pagina text-center mb-5">
+            <p class="sobrelinea">CUIDADO PENSADO PARA TI</p>
             <h2>Nuestros servicios</h2>
-            <p>Encuentra un momento para cuidar tu piel y disfrutar de una experiencia tranquila y personalizada.</p>
+            <p>
+                Encuentra un momento para cuidar tu piel
+                y disfrutar de una experiencia tranquila
+                y personalizada.
+            </p>
         </section>
-        <section class="servicios-grid" aria-label="Lista de servicios">
-            <article class="tarjeta-servicio">
-                <h3>Tratamientos faciales</h3>
-                <p>Una experiencia de cuidado facial adaptada a las necesidades y objetivos de tu piel.</p>
-                <a class="boton-servicio" href="contacto.html">Consultar disponibilidad</a>
-            </article>
-            <article class="tarjeta-servicio">
-                <h3>Masajes relajantes</h3>
-                <p>Regálate una pausa en un ambiente tranquilo y pensado para tu bienestar.</p>
-                <a class="boton-servicio" href="contacto.html">Consultar disponibilidad</a>
-            </article>
-            <article class="tarjeta-servicio">
-                <h3>Asesoramiento dermatológico</h3>
-                <p>Recibe orientación para conocer mejor las necesidades de tu piel y resolver tus consultas.</p>
-                <a class="boton-servicio" href="contacto.html">Consultar disponibilidad</a>
-            </article>
+
+        <!-- SERVICIOS -->
+        <section class="row g-4 mb-5" aria-label="Lista de servicios">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tarjeta-servicio h-100">
+                    <img src="imagenes/imagen_1.jpg"
+                         class="imagen-servicio"
+                         alt="Tratamiento facial">
+
+                    <h3>Tratamientos faciales</h3>
+                    <p>
+                        Una experiencia de cuidado facial
+                        adaptada a las necesidades y
+                        objetivos de tu piel.
+                    </p>
+
+                    <a class="boton-servicio"
+                       href="contacto.html">
+                        Consultar disponibilidad
+                    </a>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tarjeta-servicio h-100">
+                    <img src="imagenes/imagen_3.jpg"
+                         class="imagen-servicio"
+                         alt="Masaje relajante">
+
+                    <h3>Masajes relajantes</h3>
+                    <p>
+                        Regálate una pausa en un
+                        ambiente tranquilo y pensado
+                        para tu bienestar.
+                    </p>
+
+                    <a class="boton-servicio"
+                       href="contacto.html">
+                        Consultar disponibilidad
+                    </a>
+                </article>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="tarjeta-servicio h-100">
+                    <img src="imagenes/imagen_2.jpg"
+                         class="imagen-servicio"
+                         alt="Asesoría cosmética">
+
+                    <h3>Asesoría cosmética</h3>
+                    <p>
+                        Recibe orientación para conocer
+                        mejor las necesidades de tu piel
+                        y sus cuidados.
+                    </p>
+
+                    <a class="boton-servicio"
+                       href="contacto.html">
+                        Consultar disponibilidad
+                    </a>
+                </article>
+            </div>
+
         </section>
-        <section class="cta-inicio">
+
+        <!-- LLAMADO A LA ACCIÓN -->
+        <section class="cta-inicio text-center p-4 rounded-4">
             <h2>¿No sabes cuál elegir?</h2>
-            <p>Escríbenos y te ayudaremos a encontrar una alternativa adecuada para ti.</p>
-            <a class="boton-servicio boton-agendar" href="contacto.html">Contáctanos</a>
+            <p>
+                Escríbenos y te ayudaremos a encontrar
+                una alternativa adecuada para ti.
+            </p>
+            <a class="boton-servicio boton-agendar"
+               href="contacto.html">
+                Contáctanos
+            </a>
         </section>
+
     </main>
-    <footer>
-        <p>&copy; 2024 Piel Serena. Todos los derechos reservados.</p>
+
+    <footer class="text-center py-4">
+        <p class="mb-0">
+            &copy; 2026 Piel Serena.
+            Todos los derechos reservados.
+        </p>
     </footer>
 </body>
 </html>
