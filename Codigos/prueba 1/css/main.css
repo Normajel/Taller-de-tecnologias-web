@@ -1,6 +1,28 @@
-* {
-    box-sizing: border-box;
-}
+/* ============================================================
+   PIEL SERENA | main.css
+   ÍNDICE
+   01. Variables y estilos generales
+   02. Encabezado, logo y navegación
+   03. Contenido y títulos compartidos
+   04. Inicio: bienvenida, tarjetas y banner
+   05. Página Servicios
+   06. Página Galería
+   07. Página Contacto y formulario
+   08. Pie de página
+   09. Diseño responsive (tablet y celular)
+
+   Bootstrap controla las filas y columnas donde se usan
+   .row, .col-12, .col-md-6 y .col-lg-3 / .col-lg-4.
+   Este archivo personaliza colores, textos, tarjetas y botones.
+   ============================================================ */
+
+/* ============================================================
+   01. VARIABLES Y ESTILOS GENERALES
+   :root: colores reutilizables en todo el sitio.
+   *: evita que padding y bordes agranden las cajas.
+   body: fondo, fuente y espaciado entre líneas.
+   ============================================================ */
+* { box-sizing: border-box; }
 
 :root {
     color-scheme: light;
@@ -22,10 +44,9 @@ body {
     line-height: 1.65;
 }
 
-a {
-    color: var(--color-primario-oscuro);
-}
+a { color: var(--color-primario-oscuro); }
 
+/* Contorno visible para personas que navegan con teclado */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -35,56 +56,58 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
+/* ============================================================
+   02. ENCABEZADO, LOGO Y NAVEGACIÓN
+   header / .cabecera-personalizada: banda superior.
+   .marca / .logo: identidad de Piel Serena.
+   .activo: identifica la página que se está visitando.
+   ============================================================ */
 header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1rem max(5vw, 1.25rem);
+    padding: 18px 20px;
     background: var(--color-superficie);
-    box-shadow: 0 2px 14px rgb(48 54 51 / 6%);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.cabecera-personalizada {
+    background-color: var(--color-superficie);
+    padding: 18px 25px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
 }
 
 .marca {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    color: var(--color-texto);
+    gap: 12px;
+    color: var(--color-primario-oscuro);
     text-decoration: none;
 }
 
 .marca h1 {
     margin: 0;
-    font-size: 1.35rem;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: var(--color-primario-oscuro);
 }
 
 .logo {
-    width: 3rem;
-    height: 3rem;
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
     object-fit: cover;
 }
 
-main img:not(.logo) {
-    display: block;
-    width: 100%;
-    max-width: 340px;
-    aspect-ratio: 4 / 3;
-    border-radius: 0.75rem;
-    object-fit: cover;
+.nombre-marca {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-primario-oscuro);
 }
 
-main img.imagen-banner {
-    width: min(100%, 560px);
-    max-width: 560px;
-    aspect-ratio: 16 / 5;
-    margin: 0 auto 1rem;
-}
-
-.tarjeta-servicio img {
-    margin-bottom: 0.85rem;
-}
-
+/* Compatible tanto con nav > ul como con .nav de Bootstrap */
 nav ul {
     display: flex;
     flex-wrap: wrap;
@@ -94,7 +117,6 @@ nav ul {
     list-style: none;
 }
 
-/* ENLACES DEL MENÚ */
 nav a {
     display: inline-block;
     padding: 10px 20px;
@@ -102,95 +124,194 @@ nav a {
     font-weight: 600;
     text-decoration: none;
     border-radius: 8px;
-    transition: background-color 0.3s,
-                color 0.3s;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-/* EFECTO AL PASAR EL MOUSE */
 nav a:hover {
-    background-color: var(--color-acento);
+    background: var(--color-acento);
     color: var(--color-primario-oscuro);
 }
 
-nav a.activo {
-    background-color: #874d65;
-    color: white;
+/* Navegación de las páginas con clases de Bootstrap */
+.menu-personalizado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.menu-personalizado .nav-link {
+    display: inline-block;
+    padding: 10px 18px;
+    color: var(--color-texto);
+    font-weight: 600;
     border-radius: 8px;
-    padding: 10px 20px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.menu-personalizado .nav-link:hover {
+    background: var(--color-acento);
+    color: var(--color-primario-oscuro);
+}
+
+/* Una sola página activa por documento HTML */
+nav a.activo,
+.menu-personalizado .nav-link.activo {
+    background: var(--color-primario-oscuro);
+    color: white;
     font-weight: bold;
 }
 
+/* ============================================================
+   03. CONTENIDO Y TÍTULOS COMPARTIDOS
+   main: centra la zona principal.
+   h2 / h3: tamaño y tipografía de los encabezados.
+   .sobrelinea: etiqueta pequeña sobre los títulos.
+   ============================================================ */
 main {
     width: min(1120px, 90%);
     margin: 0 auto;
 }
 
-main > section {
-    margin: 3.5rem 0;
-}
+main > section { margin: 3.5rem 0; }
 
-h2,
-h3 {
-    line-height: 1.25;
-}
+h2, h3 { line-height: 1.25; }
 
 h2 {
     margin-top: 0;
     font-size: clamp(1.7rem, 3vw, 2.4rem);
 }
 
-.encabezado-pagina {
-    max-width: 720px;
-    margin: 4rem auto 2.5rem;
-    text-align: center;
-}
-
-.encabezado-pagina p {
-    color: var(--color-secundario);
+main h2 {
+    font-family: Georgia, serif;
+    color: var(--color-primario-oscuro);
+    font-size: clamp(26px, 3vw, 38px);
+    margin-bottom: 20px;
 }
 
 .sobrelinea {
     color: var(--color-primario) !important;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
     text-transform: uppercase;
 }
 
+/* Regla general de imágenes; se especializa en las secciones */
+main img:not(.logo) {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 4 / 3;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+/* ============================================================
+   04. INICIO
+   Bienvenida, tarjetas, botones, banner y llamada a agendar.
+   ============================================================ */
+/* Bloque de presentación al inicio del main */
+main > section:first-child {
+    text-align: center;
+    padding: 35px 20px;
+    background-color: #edf0eb;
+    border-radius: 15px;
+}
+
+main > section:first-child p {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--color-secundario);
+    font-size: 17px;
+}
+
+/* Grilla CSS original de Inicio: 3 tarjetas por fila */
 .servicios-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 24px;
+    align-items: stretch;
 }
 
+/* Si Inicio usa Bootstrap: <div class="row g-4 servicios-inicio"> */
+.servicios-inicio > div { display: flex; }
+
+/* Tarjeta compartida por Inicio y Servicios */
 .tarjeta-servicio {
     display: flex;
     min-height: 245px;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 1.5rem;
+    align-items: stretch;
+    height: 100%;
+    padding: 24px;
     border: 1px solid #eee8df;
-    border-radius: 1rem;
+    border-radius: 15px;
     background: var(--color-superficie);
-    box-shadow: var(--sombra-suave);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 9px 24px rgba(0, 0, 0, 0.12);
 }
 
 .tarjeta-servicio h3 {
-    margin: 0 0 0.6rem;
-    font-size: 1.25rem;
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: var(--color-primario-oscuro);
 }
 
 .tarjeta-servicio p {
     margin-top: 0;
+    margin-bottom: 20px;
     color: var(--color-secundario);
+    font-size: 15px;
 }
 
+/* Igual altura de todas las imágenes dentro de tarjetas */
+main .tarjeta-servicio img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 210px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+/* Solución para las tarjetas desparejas del Inicio */
+.servicios-grid .tarjeta-servicio,
+.servicios-inicio .tarjeta-servicio {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+main .servicios-grid .tarjeta-servicio img,
+main .servicios-inicio .tarjeta-servicio img {
+    width: 100%;
+    max-width: none;
+    height: 240px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* Botones: margin-top:auto los lleva a la parte inferior */
 .boton-servicio {
     display: inline-block;
+    align-self: flex-start;
     margin-top: auto;
-    padding: 0.7rem 1rem;
+    padding: 11px 22px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 25px;
     background: var(--color-primario);
     color: #fff;
     font: inherit;
@@ -198,28 +319,141 @@ h2 {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.3s;
 }
 
 .boton-servicio:hover {
     background: var(--color-primario-oscuro);
+    color: white;
 }
 
-.boton-agendar {
-    background: var(--color-primario-oscuro);
+.boton-agendar { background: var(--color-primario-oscuro); }
+
+/* Fotografía horizontal entre secciones del Inicio */
+main img.imagen-banner {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    margin: 0 auto 25px;
+    border-radius: 15px;
 }
 
+/* Sección final con enlace a Contacto */
 .cta-inicio {
-    padding: 2rem;
-    border-radius: 1rem;
+    padding: 45px 25px;
+    border-radius: 15px;
     background: var(--color-acento);
     text-align: center;
 }
 
+.cta-inicio h2 { color: var(--color-primario-oscuro); }
+
 .cta-inicio p {
     max-width: 650px;
-    margin: 0 auto 1.25rem;
+    margin: 0 auto 25px;
 }
 
+/* ============================================================
+   05. PÁGINA SERVICIOS
+   Encabezado propio e imagen/tarjetas de servicios.
+   ============================================================ */
+.encabezado-pagina {
+    max-width: 750px;
+    margin: 30px auto 45px;
+    text-align: center;
+}
+
+.encabezado-pagina h2 {
+    font-family: Georgia, serif;
+    color: var(--color-primario-oscuro);
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.encabezado-pagina p { color: var(--color-secundario); }
+
+main .tarjeta-servicio .imagen-servicio {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 210px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.tarjeta-servicio .boton-servicio {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   06. PÁGINA GALERÍA
+   Bootstrap: .row .col-12 .col-md-6 .col-lg-3
+   = 1 imagen en celular, 2 en tablet, 4 en computador.
+   ============================================================ */
+.galeria-seccion { padding: 20px 0 60px; }
+
+.titulo-galeria {
+    font-family: Georgia, serif;
+    color: var(--color-primario-oscuro);
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.descripcion-galeria {
+    color: var(--color-secundario);
+    font-size: 17px;
+}
+
+.galeria-bootstrap { align-items: stretch; }
+
+.tarjeta-galeria {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s;
+}
+
+.tarjeta-galeria:hover { transform: translateY(-6px); }
+
+main .galeria-bootstrap .galeria-foto {
+    width: 100%;
+    max-width: none;
+    height: 230px;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+/* ============================================================
+   07. PÁGINA CONTACTO Y FORMULARIO
+   Campos, selector, mensaje, estados de validación y botón.
+   ============================================================ */
+.contacto-seccion { padding: 20px 0 60px; }
+
+.titulo-contacto {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: var(--color-primario-oscuro);
+    margin: 15px 0;
+}
+
+.descripcion-contacto {
+    font-size: 17px;
+    color: var(--color-secundario);
+}
+
+/* Diseño antiguo de contacto: compatible si permanece en HTML */
 .contacto-contenido {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
@@ -255,8 +489,11 @@ h2 {
     font: inherit;
 }
 
-.formulario-contacto textarea {
-    resize: vertical;
+.formulario-contacto textarea { resize: vertical; }
+
+.formulario-contacto button:disabled {
+    background: #87958d;
+    cursor: not-allowed;
 }
 
 .nota-formulario {
@@ -265,190 +502,54 @@ h2 {
     font-size: 0.9rem;
 }
 
-.formulario-contacto button:disabled {
-    background: #87958d;
-    cursor: not-allowed;
-}
-
-footer {
-    padding: 1.25rem;
-    background: #edf0eb;
-    color: var(--color-secundario);
-    text-align: center;
-}
-
-footer p {
-    margin: 0;
-}
-
-/* GALERÍA DE IMÁGENES */
-
-/* =================================
-   PERSONALIZACIÓN PIEL SERENA
-   ================================= */
-
-/* 1. CABECERA */
-.cabecera-personalizada {
-    background-color: #ffffff;
-    padding: 18px 25px;
-    box-shadow: 0 3px 15px rgba(0,0,0,0.06);
-}
-
-/* 2. NOMBRE DE LA MARCA */
-.nombre-marca {
-    font-family: Georgia, serif;
-    font-size: 24px;
-    font-weight: bold;
-    color: #3c594d;
-}
-
-/* 3. MENÚ */
-.menu-personalizado {
-    gap: 8px;
-}
-
-.menu-personalizado .nav-link {
-    color: #303633;
-    font-weight: 600;
-    padding: 10px 15px;
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.menu-personalizado .nav-link:hover {
-    background-color: #e8d8c8;
-    color: #3c594d;
-}
-
-/* 4. ENLACE ACTIVO */
-.menu-personalizado .nav-link.activo {
-    background-color: #3c594d;
-    color: white;
-}
-
-/* 5. SECCIÓN GALERÍA */
-.galeria-seccion {
-    padding: 20px 0 60px;
-}
-
-/* 6. TÍTULO GALERÍA */
-.titulo-galeria {
-    font-family: Georgia, serif;
-    color: #3c594d;
-    font-size: 38px;
-    margin: 15px 0;
-}
-
-/* 7. DESCRIPCIÓN GALERÍA */
-.descripcion-galeria {
-    color: #66736b;
-    font-size: 17px;
-}
-
-/* 8. GRILLA DE GALERÍA */
-.galeria-bootstrap {
-    align-items: stretch;
-}
-
-/* 9. TARJETAS DE GALERÍA */
-.tarjeta-galeria {
-    border: none;
-    border-radius: 14px;
-    overflow: hidden;
-    background-color: white;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
-    transition: transform 0.3s;
-}
-
-.tarjeta-galeria:hover {
-    transform: translateY(-6px);
-}
-
-/* 10. IMÁGENES DE GALERÍA */
-main .galeria-bootstrap .galeria-foto {
-    width: 100%;
-    max-width: none;
-    height: 230px;
-    aspect-ratio: auto;
-    object-fit: cover;
-    border-radius: 0;
-}
-
-/* 11. SECCIÓN CONTACTO */
-.contacto-seccion {
-    padding: 20px 0 60px;
-}
-
-/* 12. TÍTULO CONTACTO */
-.titulo-contacto {
-    font-family: Georgia, serif;
-    font-size: 38px;
-    color: #3c594d;
-    margin: 15px 0;
-}
-
-/* 13. DESCRIPCIÓN CONTACTO */
-.descripcion-contacto {
-    font-size: 17px;
-    color: #66736b;
-}
-
-/* 14. TARJETA INFORMACIÓN */
 .tarjeta-informacion {
-    background-color: #e8d8c8;
+    background: var(--color-acento);
     border: none;
     border-radius: 15px;
 }
 
-/* 15. TARJETA FORMULARIO */
 .tarjeta-formulario {
     border: none;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* 16. FORMULARIO */
-.formulario-piel {
-    width: 100%;
-}
+.formulario-piel { width: 100%; }
 
-/* 17. ETIQUETAS */
 .etiqueta-campo {
     font-weight: 600;
-    color: #3c594d;
+    color: var(--color-primario-oscuro);
 }
 
-/* 18. CAMPOS DE TEXTO */
 .campo-personalizado {
     padding: 12px;
     border: 1px solid #c9d0ca;
     border-radius: 8px;
 }
 
-/* 19. SELECTOR DE SERVICIOS */
-.selector-personalizado {
-    padding: 12px;
-    border-color: #c9d0ca;
-    border-radius: 8px;
-}
-
-/* 20. MENSAJE */
+.selector-personalizado,
 .mensaje-personalizado {
     padding: 12px;
     border-color: #c9d0ca;
     border-radius: 8px;
 }
 
-/* 21. EFECTO EN CAMPOS */
+/* Resalta el campo donde se está escribiendo */
 .formulario-piel .form-control:focus,
 .formulario-piel .form-select:focus {
-    border-color: #537365;
-    box-shadow: 0 0 0 3px rgba(83,115,101,0.15);
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(83, 115, 101, 0.15);
 }
 
-/* 22. BOTÓN */
+/* Bordes de validación. La comprobación de caracteres está en HTML/JS. */
+.formulario-piel input:not(:placeholder-shown):invalid {
+    border-color: #c65353;
+}
+
+.formulario-piel input:valid { border-color: var(--color-primario); }
+
 .boton-contacto {
-    background-color: #537365;
+    background: var(--color-primario);
     color: white;
     border: none;
     border-radius: 25px;
@@ -456,246 +557,79 @@ main .galeria-bootstrap .galeria-foto {
 }
 
 .boton-contacto:hover {
-    background-color: #3c594d;
+    background: var(--color-primario-oscuro);
     color: white;
 }
 
-/* 23. NOTA */
 .nota-contacto {
     font-size: 13px;
-    color: #66736b;
+    color: var(--color-secundario);
     text-align: center;
 }
 
-/* 24. PIE DE PÁGINA */
-.pie-personalizado {
-    background-color: #edf0eb;
-    color: #66736b;
-}
-
-/* ADAPTACIÓN DE TÍTULOS */
-@media (max-width: 576px) {
-    .titulo-galeria,
-    .titulo-contacto {
-        font-size: 30px;
-    }
-}
-@media (max-width: 576px) {
-    .descripcion-galeria,
-    .descripcion-contacto {
-        font-size: 15px;
-    }
-}
-
-
-/* ==========================================
-   PIEL SERENA - INICIO CON BOOTSTRAP
-   ========================================== */
-
-/* ENCABEZADO */
-header {
-    background-color: #ffffff;
-    padding: 18px 20px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-}
-
-/* LOGO Y NOMBRE */
-.marca {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: #3c594d;
-}
-
-.marca h1 {
-    margin: 0;
-    font-family: Georgia, serif;
-    font-size: 25px;
-    color: #3c594d;
-}
-
-.logo {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-/* MENÚ PRINCIPAL */
-.menu-personalizado {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.menu-personalizado .nav-link {
-    display: inline-block;
-    padding: 10px 18px;
-    color: #303633;
-    font-weight: 600;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-/* EFECTO HOVER */
-.menu-personalizado .nav-link:hover {
-    background-color: #e8d8c8;
-    color: #3c594d;
-}
-
-/* ENLACE ACTIVO */
-.menu-personalizado .nav-link.activo {
-    background-color: #3c594d;
-    color: white;
-}
-
-/* TÍTULOS */
-main h2 {
-    font-family: Georgia, serif;
-    color: #3c594d;
-    font-size: clamp(26px, 3vw, 38px);
-    margin-bottom: 20px;
-}
-
-/* TEXTO DE BIENVENIDA */
-main > section:first-child {
-    text-align: center;
-    padding: 35px 20px;
-    background-color: #edf0eb;
-    border-radius: 15px;
-}
-
-main > section:first-child p {
-    max-width: 800px;
-    margin: 0 auto;
-    color: #66736b;
-    font-size: 17px;
-}
-
-/* TARJETAS DE SERVICIOS */
-.tarjeta-servicio {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    height: 100%;
-    padding: 22px;
-    background-color: white;
-    border: 1px solid #eee8df;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.tarjeta-servicio:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 9px 24px rgba(0,0,0,0.12);
-}
-
-/* IMÁGENES DE SERVICIOS */
-main .tarjeta-servicio img {
-    width: 100%;
-    max-width: none;
-    height: 210px;
-    aspect-ratio: auto;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 18px;
-}
-
-/* NOMBRE DEL SERVICIO */
-.tarjeta-servicio h3 {
-    font-size: 21px;
-    color: #3c594d;
-    margin-bottom: 12px;
-}
-
-/* DESCRIPCIÓN DEL SERVICIO */
-.tarjeta-servicio p {
-    color: #66736b;
-    font-size: 15px;
-    margin-bottom: 20px;
-}
-
-/* BOTÓN VER SERVICIO */
-.boton-servicio {
-    display: inline-block;
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 11px 22px;
-    background-color: #537365;
-    color: white;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: background-color 0.3s;
-}
-
-.boton-servicio:hover {
-    background-color: #3c594d;
-    color: white;
-}
-
-/* IMAGEN DEL BANNER */
-main img.imagen-banner {
-    display: block;
-    width: 100%;
-    max-width: 650px;
-    height: auto;
-    aspect-ratio: 16 / 7;
-    object-fit: cover;
-    margin: 0 auto 25px;
-    border-radius: 15px;
-}
-
-/* SECCIÓN AGENDAR */
-.cta-inicio {
-    text-align: center;
-    background-color: #e8d8c8;
-    padding: 45px 25px;
-    border-radius: 15px;
-}
-
-.cta-inicio h2 {
-    color: #3c594d;
-}
-
-.cta-inicio p {
-    max-width: 650px;
-    margin: 0 auto 25px;
-}
-
-/* BOTÓN AGENDAR */
-.boton-agendar {
-    background-color: #3c594d;
-}
-
-/* PIE DE PÁGINA */
+/* ============================================================
+   08. PIE DE PÁGINA
+   ============================================================ */
 footer {
-    background-color: #edf0eb;
-    color: #66736b;
-    text-align: center;
     padding: 25px;
     margin-top: 40px;
+    background: #edf0eb;
+    color: var(--color-secundario);
+    text-align: center;
 }
 
-/* RESPONSIVE: TABLETS */
+footer p { margin: 0; }
+
+.pie-personalizado {
+    background: #edf0eb;
+    color: var(--color-secundario);
+}
+
+/* ============================================================
+   09. RESPONSIVE
+   Cambios para tablets y celulares. Se mantienen al final.
+   ============================================================ */
+@media (max-width: 991px) {
+    /* Solo afecta Inicio si usa .servicios-grid (CSS Grid). */
+    .servicios-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 768px) {
-    .marca h1 {
-        font-size: 22px;
+    header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .menu-personalizado {
-        justify-content: center;
-    }
+    nav ul { gap: 1rem; }
 
-    .tarjeta-servicio {
-        padding: 18px;
-    }
+    .contacto-contenido { grid-template-columns: 1fr; }
+
+    main > section { margin: 2.5rem 0; }
+
+    .marca h1 { font-size: 22px; }
+
+    .menu-personalizado { justify-content: center; }
+
+    .tarjeta-servicio { padding: 18px; }
 }
 
-/* RESPONSIVE: CELULARES */
+@media (max-width: 576px) {
+    .titulo-galeria,
+    .titulo-contacto,
+    .encabezado-pagina h2 { font-size: 30px; }
+
+    .descripcion-galeria,
+    .descripcion-contacto { font-size: 15px; }
+
+    .servicios-grid { grid-template-columns: 1fr; }
+
+    main .servicios-grid .tarjeta-servicio img { height: 220px; }
+
+    .tarjeta-servicio { padding: 18px; }
+}
+
 @media (max-width: 480px) {
     header > .container {
         flex-direction: column;
@@ -712,126 +646,7 @@ footer {
         font-size: 14px;
     }
 
-    main > section:first-child {
-        padding: 25px 15px;
-    }
+    main > section:first-child { padding: 25px 15px; }
 
-    .cta-inicio {
-        padding: 30px 18px;
-    }
-}
-
-
-/* =====================================
-   PÁGINA SERVICIOS - PIEL SERENA
-   ===================================== */
-
-/* PRESENTACIÓN */
-.encabezado-pagina {
-    max-width: 750px;
-    margin: 30px auto 45px;
-    text-align: center;
-}
-
-.encabezado-pagina h2 {
-    font-family: Georgia, serif;
-    color: #3c594d;
-    font-size: 38px;
-    margin-bottom: 18px;
-}
-
-.encabezado-pagina p {
-    color: #66736b;
-}
-
-/* ETIQUETA SUPERIOR */
-.sobrelinea {
-    color: #537365;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* TARJETAS */
-.tarjeta-servicio {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 24px;
-    background-color: #ffffff;
-    border: 1px solid #eee8df;
-    border-radius: 15px;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
-    transition: transform 0.3s;
-}
-
-.tarjeta-servicio:hover {
-    transform: translateY(-6px);
-}
-
-/* IMÁGENES */
-main .tarjeta-servicio .imagen-servicio {
-    display: block;
-    width: 100%;
-    max-width: none;
-    height: 210px;
-    aspect-ratio: auto;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-/* TÍTULO */
-.tarjeta-servicio h3 {
-    font-family: Georgia, serif;
-    color: #3c594d;
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-/* DESCRIPCIÓN */
-.tarjeta-servicio p {
-    color: #66736b;
-    font-size: 15px;
-    margin-bottom: 20px;
-}
-
-/* BOTONES */
-.tarjeta-servicio .boton-servicio {
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 11px 18px;
-    background-color: #537365;
-    color: white;
-    border-radius: 25px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.tarjeta-servicio .boton-servicio:hover {
-    background-color: #3c594d;
-    color: white;
-}
-
-/* ADAPTACIÓN A CELULARES */
-@media (max-width: 576px) {
-    .encabezado-pagina h2 {
-        font-size: 30px;
-    }
-
-    .tarjeta-servicio {
-        padding: 18px;
-    }
-}
-
-
-/* CAMPOS INVÁLIDOS DESPUÉS DE INTERACTUAR */
-.formulario-piel input:not(:placeholder-shown):invalid {
-    border-color: #c65353;
-}
-
-.formulario-piel input:valid {
-    border-color: #537365;
+    .cta-inicio { padding: 30px 18px; }
 }
