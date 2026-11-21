@@ -76,18 +76,26 @@
                             <h2 class="h4 mb-4">Envíanos tu consulta</h2>
 
                             <form class="formulario-piel" action="#" method="post">
+                                
                                 <div class="mb-3">
                                     <label for="nombre" class="form-label etiqueta-campo">
                                         Nombre completo
                                     </label>
-                                    <input type="text"
-                                           class="form-control campo-personalizado"
-                                           id="nombre"
-                                           name="nombre"
-                                           placeholder="Escribe tu nombre"
-                                           autocomplete="name"
-                                           required>
+
+                                    <input
+                                        type="text"
+                                        id="nombre"
+                                        name="nombre"
+                                        class="form-control campo-personalizado"
+                                        placeholder="Escribe tu nombre completo"
+                                        autocomplete="name"
+                                        minlength="3"
+                                        maxlength="80"
+                                        pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+"
+                                        title="Ingresa solamente letras y espacios"
+                                        required>
                                 </div>
+
 
                                 <div class="mb-3">
                                     <label for="correo" class="form-label etiqueta-campo">
@@ -102,33 +110,60 @@
                                            required>
                                 </div>
 
+                                
                                 <div class="mb-3">
                                     <label for="telefono" class="form-label etiqueta-campo">
                                         Teléfono
                                     </label>
-                                    <input type="tel"
-                                           class="form-control campo-personalizado"
-                                           id="telefono"
-                                           name="telefono"
-                                           placeholder="+56 9 1234 5678"
-                                           autocomplete="tel">
-                                </div>
 
+                                    <input
+                                        type="tel"
+                                        id="telefono"
+                                        name="telefono"
+                                        class="form-control campo-personalizado"
+                                        placeholder="912345678"
+                                        inputmode="numeric"
+                                        autocomplete="tel"
+                                        pattern="[0-9]{9}"
+                                        maxlength="9"
+                                        title="Ingresa exactamente 9 números, sin +56 ni espacios"
+                                        required>
+                                </div>
+                              
                                 <div class="mb-3">
-                                    <label for="servicio" class="form-label etiqueta-campo">
-                                        Servicio de interés
+                                    <label for="tipo-solicitud"
+                                        class="form-label etiqueta-campo">
+                                        Tipo de solicitud
                                     </label>
-                                    <select id="servicio"
-                                            name="servicio"
-                                            class="form-select selector-personalizado"
-                                            required>
-                                        <option value="">Selecciona un servicio</option>
-                                        <option value="facial">Tratamientos faciales</option>
-                                        <option value="masaje">Masajes relajantes</option>
-                                        <option value="asesoria">Asesoría cosmética</option>
-                                        <option value="otro">Otro servicio</option>
+
+                                    <select
+                                        id="tipo-solicitud"
+                                        name="tipo_solicitud"
+                                        class="form-select selector-personalizado"
+                                        required>
+
+                                        <option value="">
+                                            Selecciona una opción
+                                        </option>
+
+                                        <option value="consulta">
+                                            Consulta general
+                                        </option>
+
+                                        <option value="reserva">
+                                            Reserva de hora
+                                        </option>
+
+                                        <option value="informacion">
+                                            Información sobre tratamientos
+                                        </option>
+
+                                        <option value="otro">
+                                            Otro
+                                        </option>
                                     </select>
                                 </div>
+
 
                                 <div class="mb-4">
                                     <label for="mensaje" class="form-label etiqueta-campo">
@@ -157,5 +192,24 @@
     <footer class="pie-personalizado text-center py-4">
         <p class="mb-0">&copy; 2026 Piel Serena. Todos los derechos reservados.</p>
     </footer>
+
+<script>
+    const nombre = document.getElementById("nombre");
+    const telefono = document.getElementById("telefono");
+
+    // Permitir únicamente letras y espacios
+    nombre.addEventListener("input", function () {
+        this.value = this.value.replace(
+            /[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ ]/g,
+            ""
+        );
+    });
+
+    // Permitir únicamente números
+    telefono.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "");
+    });
+</script>
+
 </body>
 </html>

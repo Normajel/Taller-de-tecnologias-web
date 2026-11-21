@@ -825,3 +825,13 @@ main .tarjeta-servicio .imagen-servicio {
         padding: 18px;
     }
 }
+
+
+/* CAMPOS INVÁLIDOS DESPUÉS DE INTERACTUAR */
+.formulario-piel input:not(:placeholder-shown):invalid {
+    border-color: #c65353;
+}
+
+.formulario-piel input:valid {
+    border-color: #537365;
+}
