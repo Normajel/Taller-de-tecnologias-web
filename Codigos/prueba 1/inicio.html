@@ -15,31 +15,50 @@
                 <img class="logo" src="imagenes/logo.jpg" alt="Logo de Piel Serena">
                 <span class="nombre-marca">Piel Serena</span>
             </a>
-        <nav aria-label="Menú principal">
-            <ul class="nav menu-personalizado">
-                <li class="nav-item">
-                    <a class="nav-link activo" href="inicio.html" aria-current="page">Inicio</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="galeria.html">Galería</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="servicios.html">Servicios</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="contacto.html">Contacto</a>
-                </li>
-            </ul>
-        </nav>
-
-    </div>
-</header>
+            <nav aria-label="Menú principal">
+                <ul class="nav menu-personalizado">
+                    <li class="nav-item">
+                        <a class="nav-link activo" href="inicio.html" aria-current="page">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="galeria.html">Galería</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="servicios.html">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
     <main class="container py-4">
         <section>
             <h2>Bienvenido a Piel Serena</h2>
             <p>En Piel Serena, nos dedicamos a cuidar y mejorar la salud de tu piel. Ofrecemos una variedad de servicios diseñados para satisfacer tus necesidades específicas.</p>
+
+            <!-- Orientación rápida con JavaScript -->
+            <div class="p-3 my-3 border rounded-3 bg-light" id="orientacionPiel">
+                <p class="fw-semibold mb-2">¿Qué busca hoy tu piel?</p>
+                <div class="d-flex flex-wrap gap-2 mb-2" role="group" aria-label="Objetivos de cuidado de la piel">
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-objetivo" data-objetivo="hidratacion">
+                        Hidratación y confort
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-objetivo" data-objetivo="calma">
+                        Calma y sensibilidad
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary btn-objetivo" data-objetivo="luminosidad">
+                        Luminosidad y textura
+                    </button>
+                </div>
+                <p id="textoOrientacion" class="mb-0 small text-secondary">
+                    Selecciona una opción para ver una sugerencia inicial.
+                </p>
+            </div>
         </section>
+
         <section>
             <img class="imagen-banner" src="imagenes/tratamiento-facial.jpg"
                  alt="Persona recibiendo un tratamiento facial">
@@ -49,6 +68,7 @@
                 <a href="servicios.html">Ver servicios</a>
             </div>
         </section>
+
         <section>
             <h2>¿Por qué elegirnos?</h2>
             <p>En Piel Serena creemos que cada piel es única. Por eso te ofrecemos una atención personalizada, un ambiente tranquilo para que disfrutes tu visita y un equipo capacitado que te orientará para elegir el tratamiento más adecuado para ti.</p>
@@ -58,14 +78,53 @@
                 <li><strong>Profesionales capacitados:</strong> recibirás orientación durante tu experiencia.</li>
             </ul>
         </section>
+
         <section class="cta-inicio">
             <h2>¡Regálate un momento para ti!</h2>
             <p>Contáctanos y agenda tu hora. Estaremos felices de ayudarte a encontrar el tratamiento ideal.</p>
             <a class="boton-servicio boton-agendar" href="contacto.html">Agenda tu hora</a>
         </section>
     </main>
+
     <footer>
-        <p>&copy; 2024 Piel Serena. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Piel Serena. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        const contenedorObjetivos = document.getElementById("orientacionPiel");
+        const textoOrientacion = document.getElementById("textoOrientacion");
+        const botonesObjetivo = document.querySelectorAll(".btn-objetivo");
+
+        function obtenerMensajeObjetivo(objetivo) {
+            if (objetivo === "hidratacion") {
+                return "Ideal para piel tirante o deshidratada: revisa nuestros tratamientos faciales o agenda una asesoría en Contacto.";
+            }
+            if (objetivo === "calma") {
+                return "Pensado para pieles delicadas o fatigadas: un protocolo suave o un masaje relajante puede ayudarte a desconectar.";
+            }
+            if (objetivo === "luminosidad") {
+                return "Enfocado en renovar y revitalizar: explora las fichas de Galería y consulta disponibilidad en Servicios.";
+            }
+            return "Selecciona una opción para ver una sugerencia inicial.";
+        }
+
+        function marcarBotonActivo(botonSeleccionado) {
+            botonesObjetivo.forEach((boton) => {
+                boton.classList.remove("active");
+            });
+            if (botonSeleccionado) {
+                botonSeleccionado.classList.add("active");
+            }
+        }
+
+        contenedorObjetivos.addEventListener("click", (evento) => {
+            const boton = evento.target.closest(".btn-objetivo");
+            if (!boton) return;
+
+            const objetivo = boton.dataset.objetivo;
+            textoOrientacion.textContent = obtenerMensajeObjetivo(objetivo);
+            marcarBotonActivo(boton);
+        });
+    </script>
 </body>
 </html>
